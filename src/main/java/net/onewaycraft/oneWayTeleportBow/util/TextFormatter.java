@@ -1,4 +1,4 @@
-package net.onewaycraft.onewayteleportbow.util;
+package net.onewaycraft.oneWayTeleportBow.util;
 
 import java.util.List;
 import java.util.stream.Collectors;

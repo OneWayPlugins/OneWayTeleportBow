@@ -4,3 +4,7 @@ messages:
   no-permission: "&cVocê não tem permissão para isso."
   command-usage: "&eUse: /{command}"
   config-loaded: "&aConfigurações carregadas."
+  bow-received: "&aVocê recebeu: {bow}"
+  on-cooldown: "&cAguarde &e{seconds}s &cpara usar o arco novamente."
+  teleported: "&aTeleportado para o ponto de impacto da flecha."
+  teleport-failed: "&cNão foi possível teleportar para o ponto atingido."

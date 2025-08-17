@@ -1,7 +1,7 @@
-package net.onewaycraft.onewayteleportbow.config;
+package net.onewaycraft.oneWayTeleportBow.config;
 
 import java.util.List;
-import net.onewaycraft.onewayteleportbow.OneWayTeleportBowPlugin;
+import net.onewaycraft.oneWayTeleportBow.OneWayTeleportBowPlugin;
 import org.bukkit.configuration.file.FileConfiguration;
 
 public final class PluginConfigLoader {

@@ -1,10 +1,10 @@
-package net.onewaycraft.onewayteleportbow.lang;
+package net.onewaycraft.oneWayTeleportBow.lang;
 
 import java.io.File;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.onewaycraft.onewayteleportbow.OneWayTeleportBowPlugin;
-import net.onewaycraft.onewayteleportbow.util.TextFormatter;
+import net.onewaycraft.oneWayTeleportBow.OneWayTeleportBowPlugin;
+import net.onewaycraft.oneWayTeleportBow.util.TextFormatter;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
