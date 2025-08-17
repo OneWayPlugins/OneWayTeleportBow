@@ -1,4 +1,5 @@
 name: OneWayTeleportBow
 version: '1.0.0'
-main: net.onewaycraft.oneWayTeleportBow.OneWayTeleportBow
+main: net.onewaycraft.onewayteleportbow.OneWayTeleportBowPlugin
 api-version: '1.21'
+description: Bow that teleports the shooter to the arrow impact location.

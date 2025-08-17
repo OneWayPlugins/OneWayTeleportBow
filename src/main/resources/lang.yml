@@ -1,0 +1,6 @@
+messages:
+  prefix: "&8[&bTeleportBow&8] &r"
+  player-only: "&cEste comando só pode ser usado por jogadores."
+  no-permission: "&cVocê não tem permissão para isso."
+  command-usage: "&eUse: /{command}"
+  config-loaded: "&aConfigurações carregadas."

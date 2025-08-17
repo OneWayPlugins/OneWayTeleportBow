@@ -1,0 +1,17 @@
+bow:
+  material: BOW
+  display-name: "&bArco de Teleporte"
+  lore:
+    - "&7Teleporta você para onde"
+    - "&7a flecha acertar."
+  unbreakable: true
+  glowing: true
+
+teleport:
+  cooldown-seconds: 3
+  prevent-fall-damage: true
+  play-sound: true
+
+command:
+  give-name: "teleportbow"
+  permission: "onewayteleportbow.give"
