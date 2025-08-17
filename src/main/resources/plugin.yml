@@ -1,0 +1,4 @@
+name: OneWayTeleportBow
+version: '1.0.0'
+main: net.onewaycraft.oneWayTeleportBow.OneWayTeleportBow
+api-version: '1.21'
