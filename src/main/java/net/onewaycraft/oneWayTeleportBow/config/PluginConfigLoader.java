@@ -35,7 +35,14 @@ public final class PluginConfigLoader {
                 config.getString("command.permission", "onewayteleportbow.give")
         );
 
-        return new PluginSettings(bowItemSettings, teleportSettings, commandSettings);
+        PluginSettings.AutoGiveSettings autoGiveSettings = new PluginSettings.AutoGiveSettings(
+                config.getBoolean("auto-give.enabled", false),
+                config.getInt("auto-give.slot", 4),
+                config.getStringList("auto-give.worlds"),
+                config.getString("auto-give.permission", "onewayteleportbow.autogive")
+        );
+
+        return new PluginSettings(bowItemSettings, teleportSettings, commandSettings, autoGiveSettings);
     }
 
     private List<String> readLore(List<String> lore) {

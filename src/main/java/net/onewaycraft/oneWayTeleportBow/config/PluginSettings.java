@@ -5,7 +5,8 @@ import java.util.List;
 public record PluginSettings(
         BowItemSettings bowItem,
         TeleportSettings teleport,
-        CommandSettings command
+        CommandSettings command,
+        AutoGiveSettings autoGive
 ) {
     public record BowItemSettings(
             String material,
@@ -25,6 +26,14 @@ public record PluginSettings(
 
     public record CommandSettings(
             String giveCommandName,
+            String permission
+    ) {
+    }
+
+    public record AutoGiveSettings(
+            boolean enabled,
+            int slot,
+            List<String> worlds,
             String permission
     ) {
     }

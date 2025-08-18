@@ -15,3 +15,11 @@ teleport:
 command:
   give-name: "teleportbow"
   permission: "onewayteleportbow.give"
+
+auto-give:
+  enabled: false
+  slot: 4
+  worlds:
+    - "world"
+    - "lobby"
+  permission: "onewayteleportbow.autogive"
