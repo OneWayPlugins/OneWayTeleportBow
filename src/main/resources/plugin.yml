@@ -12,3 +12,6 @@ permissions:
   onewayteleportbow.give:
     description: Allows receiving the teleport bow command item.
     default: op
+  onewayteleportbow.autogive:
+    description: Automatically receives the teleport bow on join and respawn.
+    default: true

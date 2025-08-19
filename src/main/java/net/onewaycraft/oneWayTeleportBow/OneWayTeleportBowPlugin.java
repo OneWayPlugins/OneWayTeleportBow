@@ -5,8 +5,11 @@ import net.onewaycraft.oneWayTeleportBow.config.PluginConfigLoader;
 import net.onewaycraft.oneWayTeleportBow.config.PluginSettings;
 import net.onewaycraft.oneWayTeleportBow.item.TeleportBowItemFactory;
 import net.onewaycraft.oneWayTeleportBow.lang.LangService;
+import net.onewaycraft.oneWayTeleportBow.listener.AutoGiveListener;
+import net.onewaycraft.oneWayTeleportBow.listener.BowProtectionListener;
 import net.onewaycraft.oneWayTeleportBow.listener.TeleportArrowHitListener;
 import net.onewaycraft.oneWayTeleportBow.listener.TeleportBowShootListener;
+import net.onewaycraft.oneWayTeleportBow.service.AutoGiveService;
 import net.onewaycraft.oneWayTeleportBow.service.CooldownService;
 import net.onewaycraft.oneWayTeleportBow.service.TeleportService;
 import org.bukkit.command.PluginCommand;
@@ -32,6 +35,12 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
 
         registerCommand(itemFactory);
         registerListeners(itemFactory, cooldownService, teleportService);
+
+        if (settings.autoGive().enabled()) {
+            AutoGiveService autoGiveService = new AutoGiveService(settings, itemFactory);
+            registerAutoGiveListeners(itemFactory, autoGiveService);
+            getLogger().info("Auto-give enabled for worlds: " + settings.autoGive().worlds());
+        }
 
         getLogger().info("OneWayTeleportBow enabled.");
     }
@@ -71,6 +80,20 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
         );
         getServer().getPluginManager().registerEvents(
                 new TeleportArrowHitListener(langService, itemFactory, teleportService),
+                this
+        );
+    }
+
+    private void registerAutoGiveListeners(
+            TeleportBowItemFactory itemFactory,
+            AutoGiveService autoGiveService
+    ) {
+        getServer().getPluginManager().registerEvents(
+                new AutoGiveListener(langService, itemFactory, autoGiveService),
+                this
+        );
+        getServer().getPluginManager().registerEvents(
+                new BowProtectionListener(itemFactory, langService),
                 this
         );
     }
