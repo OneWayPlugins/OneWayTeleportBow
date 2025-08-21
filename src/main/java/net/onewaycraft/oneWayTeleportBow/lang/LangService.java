@@ -12,11 +12,16 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public final class LangService {
 
     private final OneWayTeleportBowPlugin plugin;
-    private final FileConfiguration langConfig;
-    private final String prefix;
+    private FileConfiguration langConfig;
+    private String prefix;
 
     public LangService(OneWayTeleportBowPlugin plugin) {
         this.plugin = plugin;
+        this.langConfig = loadLangConfig(plugin);
+        this.prefix = TextFormatter.colorize(langConfig.getString("messages.prefix", "&7[TeleportBow]&r "));
+    }
+
+    public void reload() {
         this.langConfig = loadLangConfig(plugin);
         this.prefix = TextFormatter.colorize(langConfig.getString("messages.prefix", "&7[TeleportBow]&r "));
     }
