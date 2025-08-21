@@ -8,6 +8,10 @@ commands:
     description: Gives the teleport bow.
     usage: /teleportbow
     permission: onewayteleportbow.give
+  teleportbowreload:
+    description: Reloads the plugin configuration and language files.
+    usage: /teleportbowreload
+    permission: onewayteleportbow.reload
 permissions:
   onewayteleportbow.give:
     description: Allows receiving the teleport bow command item.
@@ -15,3 +19,6 @@ permissions:
   onewayteleportbow.autogive:
     description: Automatically receives the teleport bow on join and respawn.
     default: true
+  onewayteleportbow.reload:
+    description: Allows reloading the plugin configuration.
+    default: op

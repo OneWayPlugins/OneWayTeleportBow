@@ -1,5 +1,6 @@
 package net.onewaycraft.oneWayTeleportBow;
 
+import net.onewaycraft.oneWayTeleportBow.command.ReloadCommand;
 import net.onewaycraft.oneWayTeleportBow.command.TeleportBowCommand;
 import net.onewaycraft.oneWayTeleportBow.config.PluginConfigLoader;
 import net.onewaycraft.oneWayTeleportBow.config.PluginSettings;
@@ -33,7 +34,7 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
         CooldownService cooldownService = new CooldownService();
         TeleportService teleportService = new TeleportService(settings);
 
-        registerCommand(itemFactory);
+        registerCommands(itemFactory);
         registerListeners(itemFactory, cooldownService, teleportService);
 
         if (settings.autoGive().enabled()) {
@@ -54,19 +55,30 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
         return settings;
     }
 
+    public void setSettings(PluginSettings settings) {
+        this.settings = settings;
+    }
+
     public LangService getLangService() {
         return langService;
     }
 
-    private void registerCommand(TeleportBowItemFactory itemFactory) {
-        PluginCommand command = getCommand("teleportbow");
-        if (command == null) {
+    private void registerCommands(TeleportBowItemFactory itemFactory) {
+        PluginCommand giveCommand = getCommand("teleportbow");
+        if (giveCommand == null) {
             getLogger().severe("Command 'teleportbow' is not declared in plugin.yml.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        giveCommand.setExecutor(new TeleportBowCommand(settings, langService, itemFactory));
 
-        command.setExecutor(new TeleportBowCommand(settings, langService, itemFactory));
+        PluginCommand reloadCommand = getCommand("teleportbowreload");
+        if (reloadCommand == null) {
+            getLogger().severe("Command 'teleportbowreload' is not declared in plugin.yml.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        reloadCommand.setExecutor(new ReloadCommand(this, langService));
     }
 
     private void registerListeners(
