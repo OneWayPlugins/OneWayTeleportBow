@@ -70,7 +70,7 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        giveCommand.setExecutor(new TeleportBowCommand(settings, langService, itemFactory));
+        giveCommand.setExecutor(new TeleportBowCommand(this, settings, langService, itemFactory));
 
         PluginCommand reloadCommand = getCommand("teleportbowreload");
         if (reloadCommand == null) {

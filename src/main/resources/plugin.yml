@@ -5,8 +5,8 @@ api-version: '1.21'
 description: Bow that teleports the shooter to the arrow impact location.
 commands:
   teleportbow:
-    description: Gives the teleport bow.
-    usage: /teleportbow
+    description: Gives the teleport bow. Use 'reload' subcommand to reload config.
+    usage: /teleportbow [reload]
     permission: onewayteleportbow.give
   teleportbowreload:
     description: Reloads the plugin configuration and language files.

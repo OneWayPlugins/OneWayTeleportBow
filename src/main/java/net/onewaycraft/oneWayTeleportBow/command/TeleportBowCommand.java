@@ -1,5 +1,7 @@
 package net.onewaycraft.oneWayTeleportBow.command;
 
+import net.onewaycraft.oneWayTeleportBow.OneWayTeleportBowPlugin;
+import net.onewaycraft.oneWayTeleportBow.config.PluginConfigLoader;
 import net.onewaycraft.oneWayTeleportBow.config.PluginSettings;
 import net.onewaycraft.oneWayTeleportBow.item.TeleportBowItemFactory;
 import net.onewaycraft.oneWayTeleportBow.lang.LangService;
@@ -11,15 +13,18 @@ import org.bukkit.entity.Player;
 
 public final class TeleportBowCommand implements CommandExecutor {
 
+    private final OneWayTeleportBowPlugin plugin;
     private final PluginSettings settings;
     private final LangService langService;
     private final TeleportBowItemFactory itemFactory;
 
     public TeleportBowCommand(
+            OneWayTeleportBowPlugin plugin,
             PluginSettings settings,
             LangService langService,
             TeleportBowItemFactory itemFactory
     ) {
+        this.plugin = plugin;
         this.settings = settings;
         this.langService = langService;
         this.itemFactory = itemFactory;
@@ -27,6 +32,10 @@ public final class TeleportBowCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+            return handleReload(sender);
+        }
+
         if (!(sender instanceof Player player)) {
             langService.send(sender, "messages.player-only");
             return true;
@@ -43,6 +52,18 @@ public final class TeleportBowCommand implements CommandExecutor {
                 "messages.bow-received",
                 new Placeholder("bow", itemFactory.displayName())
         );
+        return true;
+    }
+
+    private boolean handleReload(CommandSender sender) {
+        if (!sender.hasPermission("onewayteleportbow.reload")) {
+            langService.send(sender, "messages.no-permission");
+            return true;
+        }
+
+        plugin.setSettings(new PluginConfigLoader(plugin).load());
+        langService.reload();
+        langService.send(sender, "messages.config-loaded");
         return true;
     }
 }
