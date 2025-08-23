@@ -1,6 +1,7 @@
 package net.onewaycraft.oneWayTeleportBow.service;
 
 import java.util.Map;
+import net.onewaycraft.oneWayTeleportBow.OneWayTeleportBowPlugin;
 import net.onewaycraft.oneWayTeleportBow.config.PluginSettings;
 import net.onewaycraft.oneWayTeleportBow.item.TeleportBowItemFactory;
 import org.bukkit.entity.Player;
@@ -9,16 +10,16 @@ import org.bukkit.inventory.PlayerInventory;
 
 public final class AutoGiveService {
 
-    private final PluginSettings settings;
+    private final OneWayTeleportBowPlugin plugin;
     private final TeleportBowItemFactory itemFactory;
 
-    public AutoGiveService(PluginSettings settings, TeleportBowItemFactory itemFactory) {
-        this.settings = settings;
+    public AutoGiveService(OneWayTeleportBowPlugin plugin, TeleportBowItemFactory itemFactory) {
+        this.plugin = plugin;
         this.itemFactory = itemFactory;
     }
 
     public boolean isEligible(Player player) {
-        PluginSettings.AutoGiveSettings ag = settings.autoGive();
+        PluginSettings.AutoGiveSettings ag = plugin.getSettings().autoGive();
         if (!ag.enabled()) {
             return false;
         }
@@ -39,10 +40,10 @@ public final class AutoGiveService {
 
     public void giveBow(Player player) {
         PlayerInventory inv = player.getInventory();
-        int slot = settings.autoGive().slot();
+        int slot = plugin.getSettings().autoGive().slot();
 
         ItemStack existing = inv.getItem(slot);
-        if (existing != null && !existing.getType().isAir() && !itemFactory.isTeleportBow(existing)) {
+        if (existing != null && !existing.getType().isAir() && !itemFactory.isProtectedItem(existing)) {
             inv.setItem(slot, null);
             Map<Integer, ItemStack> overflow = inv.addItem(existing);
             overflow.values().forEach(item ->
@@ -50,5 +51,15 @@ public final class AutoGiveService {
         }
 
         inv.setItem(slot, itemFactory.createTeleportBow());
+        giveArrowIfMissing(player);
+    }
+
+    private void giveArrowIfMissing(Player player) {
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (itemFactory.isTeleportArrow(item)) {
+                return;
+            }
+        }
+        player.getInventory().addItem(itemFactory.createTeleportArrow());
     }
 }

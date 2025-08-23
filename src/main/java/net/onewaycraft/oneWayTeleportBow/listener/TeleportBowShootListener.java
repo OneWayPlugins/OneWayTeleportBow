@@ -60,5 +60,6 @@ public final class TeleportBowShootListener implements Listener {
 
         itemFactory.markProjectile(projectile, player.getUniqueId());
         cooldownService.start(player.getUniqueId(), settings.teleport().cooldownSeconds());
+        event.setConsumeItem(false);
     }
 }

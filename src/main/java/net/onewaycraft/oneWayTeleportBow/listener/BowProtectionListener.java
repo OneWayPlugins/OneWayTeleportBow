@@ -24,7 +24,7 @@ public final class BowProtectionListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onDropItem(PlayerDropItemEvent event) {
-        if (itemFactory.isTeleportBow(event.getItemDrop().getItemStack())) {
+        if (itemFactory.isProtectedItem(event.getItemDrop().getItemStack())) {
             event.setCancelled(true);
             langService.send(event.getPlayer(), "messages.autogive-cannot-drop");
         }
@@ -36,13 +36,13 @@ public final class BowProtectionListener implements Listener {
             return;
         }
 
-        if (itemFactory.isTeleportBow(event.getCurrentItem())) {
+        if (itemFactory.isProtectedItem(event.getCurrentItem())) {
             event.setCancelled(true);
             langService.send(player, "messages.autogive-cannot-move");
             return;
         }
 
-        if (itemFactory.isTeleportBow(event.getCursor())) {
+        if (itemFactory.isProtectedItem(event.getCursor())) {
             event.setCancelled(true);
             langService.send(player, "messages.autogive-cannot-move");
             return;
@@ -50,7 +50,7 @@ public final class BowProtectionListener implements Listener {
 
         if (event.getClick().name().contains("NUMBER_KEY")) {
             ItemStack hotbarItem = player.getInventory().getItem(event.getHotbarButton());
-            if (itemFactory.isTeleportBow(hotbarItem)) {
+            if (itemFactory.isProtectedItem(hotbarItem)) {
                 event.setCancelled(true);
                 langService.send(player, "messages.autogive-cannot-move");
             }
@@ -62,7 +62,7 @@ public final class BowProtectionListener implements Listener {
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
-        if (itemFactory.isTeleportBow(event.getOldCursor())) {
+        if (itemFactory.isProtectedItem(event.getOldCursor())) {
             event.setCancelled(true);
             langService.send(player, "messages.autogive-cannot-move");
         }
@@ -70,8 +70,8 @@ public final class BowProtectionListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onSwapHand(PlayerSwapHandItemsEvent event) {
-        if (itemFactory.isTeleportBow(event.getOffHandItem())
-                || itemFactory.isTeleportBow(event.getMainHandItem())) {
+        if (itemFactory.isProtectedItem(event.getOffHandItem())
+                || itemFactory.isProtectedItem(event.getMainHandItem())) {
             event.setCancelled(true);
             langService.send(event.getPlayer(), "messages.autogive-cannot-move");
         }
@@ -79,6 +79,6 @@ public final class BowProtectionListener implements Listener {
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
-        event.getDrops().removeIf(itemFactory::isTeleportBow);
+        event.getDrops().removeIf(itemFactory::isProtectedItem);
     }
 }

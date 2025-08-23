@@ -47,6 +47,7 @@ public final class TeleportBowCommand implements CommandExecutor {
         }
 
         player.getInventory().addItem(itemFactory.createTeleportBow());
+        player.getInventory().addItem(itemFactory.createTeleportArrow());
         langService.send(
                 player,
                 "messages.bow-received",

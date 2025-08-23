@@ -56,6 +56,18 @@ public final class TeleportBowItemFactory {
         return item;
     }
 
+    public ItemStack createTeleportArrow() {
+        ItemStack arrow = new ItemStack(Material.ARROW, 1);
+        ItemMeta meta = arrow.getItemMeta();
+
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(keys.arrowMarkerKey(), PersistentDataType.BYTE, (byte) 1);
+            arrow.setItemMeta(meta);
+        }
+
+        return arrow;
+    }
+
     public boolean isTeleportBow(ItemStack itemStack) {
         if (itemStack == null || itemStack.getType().isAir()) {
             return false;
@@ -68,6 +80,24 @@ public final class TeleportBowItemFactory {
 
         Byte marker = meta.getPersistentDataContainer().get(keys.bowMarkerKey(), PersistentDataType.BYTE);
         return marker != null && marker == (byte) 1;
+    }
+
+    public boolean isTeleportArrow(ItemStack itemStack) {
+        if (itemStack == null || itemStack.getType().isAir()) {
+            return false;
+        }
+
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+
+        Byte marker = meta.getPersistentDataContainer().get(keys.arrowMarkerKey(), PersistentDataType.BYTE);
+        return marker != null && marker == (byte) 1;
+    }
+
+    public boolean isProtectedItem(ItemStack itemStack) {
+        return isTeleportBow(itemStack) || isTeleportArrow(itemStack);
     }
 
     public void markProjectile(Projectile projectile, UUID shooterId) {

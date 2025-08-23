@@ -20,6 +20,7 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
 
     private PluginSettings settings;
     private LangService langService;
+    private AutoGiveService autoGiveService;
 
     @Override
     public void onEnable() {
@@ -34,12 +35,13 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
         CooldownService cooldownService = new CooldownService();
         TeleportService teleportService = new TeleportService(settings);
 
+        this.autoGiveService = new AutoGiveService(this, itemFactory);
+
         registerCommands(itemFactory);
         registerListeners(itemFactory, cooldownService, teleportService);
+        registerAutoGiveListeners(itemFactory, autoGiveService);
 
         if (settings.autoGive().enabled()) {
-            AutoGiveService autoGiveService = new AutoGiveService(settings, itemFactory);
-            registerAutoGiveListeners(itemFactory, autoGiveService);
             getLogger().info("Auto-give enabled for worlds: " + settings.autoGive().worlds());
         }
 
@@ -61,6 +63,10 @@ public final class OneWayTeleportBowPlugin extends JavaPlugin {
 
     public LangService getLangService() {
         return langService;
+    }
+
+    public AutoGiveService getAutoGiveService() {
+        return autoGiveService;
     }
 
     private void registerCommands(TeleportBowItemFactory itemFactory) {
