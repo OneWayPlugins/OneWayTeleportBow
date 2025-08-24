@@ -27,6 +27,7 @@ public final class ReloadCommand implements CommandExecutor {
         PluginConfigLoader configLoader = new PluginConfigLoader(plugin);
         plugin.setSettings(configLoader.load());
         langService.reload();
+        plugin.getAutoGiveService().repositionBows(plugin.getServer().getOnlinePlayers());
 
         langService.send(sender, "messages.config-loaded");
         return true;

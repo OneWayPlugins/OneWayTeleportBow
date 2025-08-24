@@ -64,6 +64,7 @@ public final class TeleportBowCommand implements CommandExecutor {
 
         plugin.setSettings(new PluginConfigLoader(plugin).load());
         langService.reload();
+        plugin.getAutoGiveService().repositionBows(plugin.getServer().getOnlinePlayers());
         langService.send(sender, "messages.config-loaded");
         return true;
     }

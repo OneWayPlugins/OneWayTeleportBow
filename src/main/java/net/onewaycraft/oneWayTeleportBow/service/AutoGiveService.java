@@ -1,5 +1,6 @@
 package net.onewaycraft.oneWayTeleportBow.service;
 
+import java.util.Collection;
 import java.util.Map;
 import net.onewaycraft.oneWayTeleportBow.OneWayTeleportBowPlugin;
 import net.onewaycraft.oneWayTeleportBow.config.PluginSettings;
@@ -54,6 +55,41 @@ public final class AutoGiveService {
         giveArrowIfMissing(player);
     }
 
+    public void repositionBows(Collection<? extends Player> players) {
+        int newSlot = plugin.getSettings().autoGive().slot();
+
+        for (Player player : players) {
+            if (!isEligible(player)) {
+                continue;
+            }
+
+            PlayerInventory inv = player.getInventory();
+            int currentSlot = findBowSlot(inv);
+
+            if (currentSlot == -1) {
+                continue;
+            }
+
+            if (currentSlot == newSlot) {
+                continue;
+            }
+
+            ItemStack bow = inv.getItem(currentSlot);
+            inv.setItem(currentSlot, null);
+
+            ItemStack displaced = inv.getItem(newSlot);
+            if (displaced != null && !displaced.getType().isAir() && !itemFactory.isProtectedItem(displaced)) {
+                inv.setItem(newSlot, null);
+                Map<Integer, ItemStack> overflow = inv.addItem(displaced);
+                overflow.values().forEach(item ->
+                        player.getWorld().dropItemNaturally(player.getLocation(), item));
+            }
+
+            inv.setItem(newSlot, bow);
+            player.updateInventory();
+        }
+    }
+
     private void giveArrowIfMissing(Player player) {
         for (ItemStack item : player.getInventory().getContents()) {
             if (itemFactory.isTeleportArrow(item)) {
@@ -61,5 +97,14 @@ public final class AutoGiveService {
             }
         }
         player.getInventory().addItem(itemFactory.createTeleportArrow());
+    }
+
+    private int findBowSlot(PlayerInventory inv) {
+        for (int i = 0; i < inv.getSize(); i++) {
+            if (itemFactory.isTeleportBow(inv.getItem(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 }
